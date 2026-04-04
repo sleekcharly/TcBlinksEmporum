@@ -5,9 +5,8 @@ import * as z from 'zod';
 import bcrypt from 'bcryptjs';
 
 import { RegisterSchema } from '@/schemas';
-import { addDoc, getDocs, collection } from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 import { getUserByEmailRef } from '@/data/User';
-import { db } from '@/lib/firebase';
 import { generateVerificationToken } from '@/lib/tokens';
 
 /**
@@ -31,14 +30,14 @@ export const register = async (values: z.infer<typeof RegisterSchema>) => {
   // hash password
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  const querySnapshot = await getDocs(getUserByEmailRef(email));
+  const querySnapshot = await getUserByEmailRef(email);
 
   if (!querySnapshot.empty) {
     return { error: 'Email already in use!' };
   }
 
   try {
-    await addDoc(collection(db, 'users'), {
+    await adminDb.collection('users').add({
       name: first_name + ' ' + last_name,
       email,
       password: hashedPassword,

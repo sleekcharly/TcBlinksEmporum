@@ -4,7 +4,6 @@ import { signIn } from '@/auth';
 import { getUserByEmailRef } from '@/data/User';
 import { DEFAULT_LOGIN_REDIRECT } from '@/routes';
 import { LoginSchema } from '@/schemas';
-import { getDocs } from 'firebase/firestore';
 import { AuthError } from 'next-auth';
 import * as z from 'zod';
 
@@ -31,12 +30,15 @@ export const login = async (
   const { email, password } = validatedFields.data;
 
   // check existing user in database
-  const userQuerySnapshot = await getDocs(getUserByEmailRef(email));
+  const userQuerySnapshot = await getUserByEmailRef(email);
+
+  if (userQuerySnapshot.empty) {
+    return { error: 'Email does not exist!' };
+  }
 
   const existingUser = userQuerySnapshot.docs[0].data();
 
   if (
-    userQuerySnapshot.empty ||
     !existingUser.email ||
     !existingUser.password
   ) {

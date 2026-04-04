@@ -2,14 +2,7 @@
 
 import { getVerificationTokenByTokenRef } from '@/data/Token';
 import { getUserByEmailRef } from '@/data/User';
-import { db } from '@/lib/firebase';
-import {
-  getDocs,
-  doc,
-  updateDoc,
-  collection,
-  deleteDoc,
-} from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 
 /**
  * Next.js server action to handle user email verification.
@@ -20,13 +13,14 @@ import {
  * @returns {Promise<{error?: string, success?: string}>} Verification status message.
  */
 export const newVerification = async (token: string) => {
-  const tokenSnapshot = await getDocs(getVerificationTokenByTokenRef(token));
+  const tokenSnapshot = await getVerificationTokenByTokenRef(token);
 
   if (tokenSnapshot.empty) {
     return { error: 'Token does not exist!' };
   }
 
-  const existingToken = tokenSnapshot.docs[0].data();
+  const existingTokenDoc = tokenSnapshot.docs[0];
+  const existingToken = existingTokenDoc.data();
 
   // check if token has expired
   const hasExpired = new Date(existingToken.expires) < new Date();
@@ -36,28 +30,22 @@ export const newVerification = async (token: string) => {
   }
 
   // get token user
-  const userSnapshot = await getDocs(getUserByEmailRef(existingToken.email));
-
-  const existingUser = userSnapshot.docs[0].data();
+  const userSnapshot = await getUserByEmailRef(existingToken.email);
 
   if (userSnapshot.empty) {
     return { error: 'Email does not exist!' };
   }
 
-  // update user document
-  const usersCollection = collection(db, 'users');
-  const userRef = doc(usersCollection, existingUser.id);
+  const existingUserDoc = userSnapshot.docs[0];
 
-  await updateDoc(userRef, {
-    emailVerified: new Date(),
+  // update user document
+  await adminDb.collection('users').doc(existingUserDoc.id).update({
+    emailVerified: new Date().toISOString(),
     email: existingToken.email,
   });
 
   // delete token
-  const tokenCollection = collection(db, 'verificationToken');
-  const tokenRef = doc(tokenCollection, existingToken.id);
-
-  await deleteDoc(tokenRef);
+  await adminDb.collection('verificationToken').doc(existingTokenDoc.id).delete();
 
   return { success: 'Email verified!' };
 };

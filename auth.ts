@@ -4,15 +4,7 @@ import NextAuth from 'next-auth';
 import { adminAuth, adminDb } from './lib/firebase-admin';
 import { FirestoreAdapter } from '@auth/firebase-adapter';
 
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  query,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
+import { collection, doc, updateDoc } from 'firebase/firestore';
 import { getUserByIdRef } from './data/User';
 
 import { UserRole } from './lib';
@@ -79,11 +71,13 @@ export const {
     async jwt({ token }) {
       if (!token.sub) return token;
 
-      const userQuerySnapshot = await getDoc(getUserByIdRef(token.sub));
+      const userQuerySnapshot = await getUserByIdRef(token.sub);
 
-      if (!userQuerySnapshot.exists()) return token;
+      if (!userQuerySnapshot.exists) return token;
 
       const existingUser = userQuerySnapshot.data();
+
+      if (!existingUser) return token;
 
       token.isOAuth = existingUser.isOAuth;
       token.name = existingUser.name;

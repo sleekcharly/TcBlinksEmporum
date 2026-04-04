@@ -1,4 +1,5 @@
 import { db } from '@/lib/firebase';
+import { adminDb } from '@/lib/firebase-admin';
 
 import {
   DocumentData,
@@ -53,46 +54,31 @@ export const tokenConverter: FirestoreDataConverter<TokenProps> = {
  * Generates a Firestore query configuration to fetch a verification token for a specific email.
  * 
  * @param {string} email - The email address to query the token for.
- * @returns {Query<TokenProps>} A typed Firestore Query object.
+ * @returns {Promise<FirebaseFirestore.QuerySnapshot>} Snapshot containing the verification token if found.
  */
-export const getVerificationTokenByEmailRef = (email: string) =>
-  query(
-    collection(db, 'verificationToken'),
-    where('email', '==', email),
-  ).withConverter(tokenConverter);
+export const getVerificationTokenByEmailRef = async (email: string) =>
+  await adminDb.collection('verificationToken').where('email', '==', email).get();
 
-export const getVerificationTokenByIdRef = (id: string) =>
-  query(
-    collection(db, 'verificationToken'),
-    where('id', '==', id),
-  ).withConverter(tokenConverter);
+export const getVerificationTokenByIdRef = async (id: string) =>
+  await adminDb.collection('verificationToken').where('id', '==', id).get();
 
-export const getVerificationTokenByTokenRef = (token: string) =>
-  query(
-    collection(db, 'verificationToken'),
-    where('token', '==', token),
-  ).withConverter(tokenConverter);
+export const getVerificationTokenByTokenRef = async (token: string) =>
+  await adminDb.collection('verificationToken').where('token', '==', token).get();
 
 /**
  * Generates a Firestore query configuration to fetch a password reset token by email.
  * 
  * @param {string} email - The user's email address.
- * @returns {Query<TokenProps>} A typed Firestore Query object.
+ * @returns {Promise<FirebaseFirestore.QuerySnapshot>} Snapshot containing the password reset token.
  */
-export const getPasswordResetTokenByEmailRef = (email: string) =>
-  query(
-    collection(db, 'passwordResetToken'),
-    where('email', '==', email),
-  ).withConverter(tokenConverter);
+export const getPasswordResetTokenByEmailRef = async (email: string) =>
+  await adminDb.collection('passwordResetToken').where('email', '==', email).get();
 
 /**
  * Generates a Firestore query configuration to fetch a password reset token by token string.
  * 
  * @param {string} token - The unique reset token string.
- * @returns {Query<TokenProps>} A typed Firestore Query object.
+ * @returns {Promise<FirebaseFirestore.QuerySnapshot>} Snapshot containing the password reset token.
  */
-export const getPasswordResetTokenByTokenRef = (token: string) =>
-  query(
-    collection(db, 'passwordResetToken'),
-    where('token', '==', token),
-  ).withConverter(tokenConverter);
+export const getPasswordResetTokenByTokenRef = async (token: string) =>
+  await adminDb.collection('passwordResetToken').where('token', '==', token).get();

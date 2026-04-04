@@ -1,5 +1,6 @@
 import { UserRole } from '@/lib';
 import { db } from '@/lib/firebase';
+import { adminDb } from '@/lib/firebase-admin';
 
 import { ExtendedUser } from '@/next-auth';
 import {
@@ -48,20 +49,22 @@ const userConverter: FirestoreDataConverter<ExtendedUser> = {
 
 /**
  * Generates a Firestore query configuration to fetch a user by their email address.
- * 
+ *
  * @param {string} email - The email to search for.
  * @returns {Query<ExtendedUser>} A typed Firestore Query object for the user.
  */
-export const getUserByEmailRef = (email: string) =>
-  query(collection(db, 'users'), where('email', '==', email)).withConverter(
-    userConverter,
-  );
+export const getUserByEmailRef = async (email: string) =>
+  await adminDb.collection('users').where('email', '==', email).get();
+//   query(collection(db, 'users'), where('email', '==', email)).withConverter(
+//     userConverter,
+//   );
 
 /**
  * Generates a Firestore document reference for fetching a user by their ID.
- * 
+ *
  * @param {string} id - The unique user document ID.
  * @returns {DocumentReference<ExtendedUser>} A typed Firestore DocumentReference object.
  */
-export const getUserByIdRef = (id: string) =>
-  doc(db, 'users', id).withConverter(userConverter);
+export const getUserByIdRef = async (id: string) =>
+  await adminDb.collection('users').doc(id).get();
+//   doc(db, 'users', id).withConverter(userConverter);

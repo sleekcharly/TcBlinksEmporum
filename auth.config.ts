@@ -2,8 +2,8 @@ import Google from 'next-auth/providers/google';
 import Facebook from 'next-auth/providers/facebook';
 import Credentials from 'next-auth/providers/credentials';
 import { LoginSchema } from './schemas';
-import { getDocs } from 'firebase/firestore';
-import { getUserByEmailRef } from './data/User';
+import { getDocs, collection, query, where } from 'firebase/firestore';
+import { db } from './lib/firebase';
 import bcrypt from 'bcryptjs';
 import type { NextAuthConfig } from 'next-auth';
 
@@ -24,7 +24,11 @@ export default {
         if (validatedFields.success) {
           const { email, password } = validatedFields.data;
 
-          const querySnapshot = await getDocs(getUserByEmailRef(email));
+          const usersRef = collection(db, 'users');
+          const q = query(usersRef, where('email', '==', email));
+          const querySnapshot = await getDocs(q);
+
+          if (querySnapshot.empty) return null;
 
           const user = querySnapshot.docs[0].data();
 

@@ -4,7 +4,6 @@ import { sendPasswordResetEmail } from '@/components/mail/reset-email/send-passw
 import { getUserByEmailRef } from '@/data/User';
 import { generatePasswordResetToken } from '@/lib/tokens';
 import { ResetSchema } from '@/schemas';
-import { getDocs } from 'firebase/firestore';
 import * as z from 'zod';
 
 /**
@@ -24,7 +23,7 @@ export const reset = async (values: z.infer<typeof ResetSchema>) => {
 
   const { email } = validatedFields.data;
 
-  const querySnapshot = await getDocs(getUserByEmailRef(email));
+  const querySnapshot = await getUserByEmailRef(email);
 
   if (querySnapshot.empty) {
     return { error: 'Email not found!' };

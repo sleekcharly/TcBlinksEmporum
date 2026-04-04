@@ -3,16 +3,9 @@
 import { getPasswordResetTokenByTokenRef } from '@/data/Token';
 import { getUserByEmailRef } from '@/data/User';
 import { NewPasswordSchema } from '@/schemas';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  getDocs,
-  updateDoc,
-} from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 import * as z from 'zod';
 import bcrypt from 'bcryptjs';
-import { db } from '@/lib/firebase';
 
 /**
  * Next.js server action to update a user's password using a valid reset token.
@@ -40,13 +33,14 @@ export const newPassword = async (
   const { password } = validatedFields.data;
 
   // get token snapshot
-  const tokenSnapshot = await getDocs(getPasswordResetTokenByTokenRef(token));
+  const tokenSnapshot = await getPasswordResetTokenByTokenRef(token);
 
   if (tokenSnapshot.empty) {
     return { error: 'Invalid token!' };
   }
 
-  const existingToken = tokenSnapshot.docs[0].data();
+  const existingTokenDoc = tokenSnapshot.docs[0];
+  const existingToken = existingTokenDoc.data();
 
   const hasExpired = new Date(existingToken.expires) < new Date();
 
@@ -54,29 +48,23 @@ export const newPassword = async (
     return { error: 'Token has expired!' };
   }
 
-  const userSnapshot = await getDocs(getUserByEmailRef(existingToken.email));
+  const userSnapshot = await getUserByEmailRef(existingToken.email);
 
   if (userSnapshot.empty) {
     return { error: 'Email does not exist!' };
   }
 
-  const existingUser = userSnapshot.docs[0].data();
+  const existingUserDoc = userSnapshot.docs[0];
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  // update user document
-  const usersCollection = collection(db, 'users');
-  const userRef = doc(usersCollection, existingUser.id);
-
-  await updateDoc(userRef, {
+  // update user document using Admin SDK
+  await adminDb.collection('users').doc(existingUserDoc.id).update({
     password: hashedPassword,
   });
 
-  // delete password reset token
-  const resetTokenCollection = collection(db, 'passwordResetToken');
-  const tokenRef = doc(resetTokenCollection, existingToken.id);
-
-  await deleteDoc(tokenRef);
+  // delete password reset token using Admin SDK
+  await adminDb.collection('passwordResetToken').doc(existingTokenDoc.id).delete();
 
   return { success: 'Password updated successfully!' };
 };
