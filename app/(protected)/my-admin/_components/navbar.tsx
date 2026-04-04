@@ -29,10 +29,10 @@ const Navbar = (props: Props) => {
 
   return (
     <div
-      className={`flex flex-col ${
+      className={`hidden md:flex flex-col ${
         !fullNav && 'text-center items-center w-20'
       } gap-y-8 p-3 bg-gray-200 dark:bg-[#434957]  ${
-        fullNav && 'w-56'
+        fullNav && 'w-48 lg:w-56'
       } overflow-y-scroll max-h-screen scroll-smooth`}
     >
       {/* admin title */}

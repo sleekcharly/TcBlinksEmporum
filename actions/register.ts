@@ -10,6 +10,13 @@ import { getUserByEmailRef } from '@/data/User';
 import { db } from '@/lib/firebase';
 import { generateVerificationToken } from '@/lib/tokens';
 
+/**
+ * Next.js server action to register a new user.
+ * Hashes password, verifies email uniqueness, creates the user document, and generates an email verification token.
+ * 
+ * @param {z.infer<typeof RegisterSchema>} values - Form inputs (email, password, first_name, last_name).
+ * @returns {Promise<{error?: string, verificationToken?: Object, first_name?: string}>} Object with an error or the verification token structure.
+ */
 export const register = async (values: z.infer<typeof RegisterSchema>) => {
   // validate form fields
   const validatedFields = RegisterSchema.safeParse(values);

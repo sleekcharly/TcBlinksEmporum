@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   description: 'Your one stop shop for your trendy wears and accessories.',
 };
 
+/**
+ * Root Layout for the application.
+ * Wraps the entire application with necessary global providers:
+ * - ClientProvider: NextAuth session management.
+ * - FirebaseAuthProvider: Syncs Firebase Auth with NextAuth.
+ * - ThemeProvider: Handles dark/light mode switching.
+ * 
+ * Also includes the global Navigation Header and applies the selected font.
+ * 
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - The page content rendered by the router.
+ */
 export default function RootLayout({
   children,
 }: {

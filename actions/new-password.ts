@@ -14,6 +14,15 @@ import * as z from 'zod';
 import bcrypt from 'bcryptjs';
 import { db } from '@/lib/firebase';
 
+/**
+ * Next.js server action to update a user's password using a valid reset token.
+ * Validates token existence and expiry, updates the user document with the hashed new password,
+ * and deletes the used reset token from Firestore.
+ * 
+ * @param {z.infer<typeof NewPasswordSchema>} values - Form data containing the new password.
+ * @param {string | null} token - The reset token string passed from URL params.
+ * @returns {Promise<{error?: string, success?: string}>} Status message.
+ */
 export const newPassword = async (
   values: z.infer<typeof NewPasswordSchema>,
   token?: string | null,

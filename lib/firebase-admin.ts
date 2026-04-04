@@ -1,11 +1,16 @@
-// firebase admin configuration and setup
+/**
+ * Firebase Admin configuration and setup.
+ * This file initializes the Firebase Admin SDK, which provides elevated privileges
+ * for server-side operations such as managing user authentication and bypassing
+ * standard Firestore security rules.
+ */
 import { initFirestore } from '@auth/firebase-adapter';
 import admin from 'firebase-admin';
 
-// define app
+// Define the global Firebase Admin app instance
 let app;
 
-// check if app is already initialized ber=fore initializing
+// Check if the app is already initialized to prevent re-initialization errors during hot-reloading in Next.js
 if (!admin.apps.length) {
   app = admin.initializeApp({
     credential: admin.credential.cert({
@@ -16,7 +21,11 @@ if (!admin.apps.length) {
   });
 }
 
-// allows to modify the database with zero restrictions
+/**
+ * Admin Firestore Instance.
+ * This instance is used to interact with Firestore with zero restrictions,
+ * completely bypassing security rules. It uses the Firebase Adapter initializer.
+ */
 const adminDb = initFirestore({
   credential: admin.credential.cert({
     projectId: process.env.FIREBASE_PROJECT_ID,
@@ -25,7 +34,11 @@ const adminDb = initFirestore({
   }),
 });
 
-// allows to create authentication tokens for client
+/**
+ * Admin Authentication Instance.
+ * Used for administrative tasks such as creating custom authentication tokens for clients
+ * or managing users securely from the server.
+ */
 const adminAuth = admin.auth(app);
 
 export { adminDb, adminAuth };

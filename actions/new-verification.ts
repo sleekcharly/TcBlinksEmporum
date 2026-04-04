@@ -11,6 +11,14 @@ import {
   deleteDoc,
 } from 'firebase/firestore';
 
+/**
+ * Next.js server action to handle user email verification.
+ * Checks the token existence and expiry, updates the user's emailVerified field,
+ * and deletes the token from Firestore.
+ * 
+ * @param {string} token - The verification token string from the URL params.
+ * @returns {Promise<{error?: string, success?: string}>} Verification status message.
+ */
 export const newVerification = async (token: string) => {
   const tokenSnapshot = await getDocs(getVerificationTokenByTokenRef(token));
 

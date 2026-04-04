@@ -8,7 +8,14 @@ import { getDocs } from 'firebase/firestore';
 import { AuthError } from 'next-auth';
 import * as z from 'zod';
 
-// login function
+/**
+ * Next.js server action to log in a user using credentials.
+ * Handles validation, existence checks, and Auth.js session creation.
+ * 
+ * @param {z.infer<typeof LoginSchema>} values - Validated form fields (email, password).
+ * @param {string | null} callbackUrl - (Optional) URL to redirect to upon successful login.
+ * @returns {Promise<{error?: string, success?: string}>} Object containing success or error message.
+ */
 export const login = async (
   values: z.infer<typeof LoginSchema>,
   callbackUrl?: string | null,

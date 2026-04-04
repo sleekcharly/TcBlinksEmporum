@@ -13,6 +13,10 @@ import {
   where,
 } from 'firebase/firestore';
 
+/**
+ * Firestore data converter for User documents.
+ * Handles typing User data automatically as it is read from or written to Firestore.
+ */
 const userConverter: FirestoreDataConverter<ExtendedUser> = {
   toFirestore: function (customer: ExtendedUser): DocumentData {
     return {
@@ -42,10 +46,22 @@ const userConverter: FirestoreDataConverter<ExtendedUser> = {
   },
 };
 
+/**
+ * Generates a Firestore query configuration to fetch a user by their email address.
+ * 
+ * @param {string} email - The email to search for.
+ * @returns {Query<ExtendedUser>} A typed Firestore Query object for the user.
+ */
 export const getUserByEmailRef = (email: string) =>
   query(collection(db, 'users'), where('email', '==', email)).withConverter(
     userConverter,
   );
 
+/**
+ * Generates a Firestore document reference for fetching a user by their ID.
+ * 
+ * @param {string} id - The unique user document ID.
+ * @returns {DocumentReference<ExtendedUser>} A typed Firestore DocumentReference object.
+ */
 export const getUserByIdRef = (id: string) =>
   doc(db, 'users', id).withConverter(userConverter);

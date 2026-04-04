@@ -7,6 +7,13 @@ import { ResetSchema } from '@/schemas';
 import { getDocs } from 'firebase/firestore';
 import * as z from 'zod';
 
+/**
+ * Next.js server action to trigger a password reset flow.
+ * Validates the email, queries the user, generates a reset token, and sends an email.
+ * 
+ * @param {z.infer<typeof ResetSchema>} values - Form data containing the email.
+ * @returns {Promise<{error?: string, success?: string}>} Status message indicating if the email was sent or failed.
+ */
 export const reset = async (values: z.infer<typeof ResetSchema>) => {
   // form validation
   const validatedFields = ResetSchema.safeParse(values);

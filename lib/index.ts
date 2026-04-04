@@ -2,11 +2,18 @@ import womenPreview from '@previews/women-preview.jpeg';
 import menPreview from '@previews/men-preview.jpg';
 import kidsPreview from '@previews/kids-preview.jpg';
 
+/**
+ * Enumeration for user roles within the application.
+ */
 export enum UserRole {
   ADMIN = 'ADMIN',
   USER = 'USER',
 }
 
+/**
+ * Configuration options for the main navigation menu.
+ * Contains labels, routes, preview images, and categories for clothing/shoes.
+ */
 export const navOptions = [
   {
     id: 'women',
@@ -40,6 +47,9 @@ export const navOptions = [
   },
 ];
 
+/**
+ * Configuration options for the admin dashboard navigation menu.
+ */
 export const adminNavOptions = [
   {
     id: 'adminListing',
@@ -53,6 +63,9 @@ export const adminNavOptions = [
   },
 ];
 
+/**
+ * Global shared style classes (using Tailwind class strings).
+ */
 export const styles = {
   button:
     'mt-1.5 inline-block bg-black px-5 py-3 text-xs font-medium uppercase tracking-wide text-white',

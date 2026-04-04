@@ -5,6 +5,7 @@ import { TbCurrencyNaira, TbSum } from 'react-icons/tb';
 import { FcSalesPerformance } from 'react-icons/fc';
 import { RiProductHuntFill, RiUserSmileFill } from 'react-icons/ri';
 import RevenueChart from '@/components/RevenueChart';
+import RecentTransaction from '@/components/RecentTransaction';
 
 type Props = {};
 
@@ -17,7 +18,7 @@ const page = (props: Props) => {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mb-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-5">
         <StatBox
           title="450,000"
           subtitle="Total Sales"
@@ -49,8 +50,14 @@ const page = (props: Props) => {
       </div>
 
       {/* charts */}
-      <section className="">
-        <RevenueChart />
+      <section className="grid grid-cols-1 lg:grid-cols-4 gap-2 mb-5">
+        <div className="col-span-3">
+          <RevenueChart />
+        </div>
+
+        <div className="w-full">
+          <RecentTransaction />
+        </div>
       </section>
     </div>
   );

@@ -8,6 +8,13 @@ import { deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore';
 import { v4 as uuidv4 } from 'uuid';
 import { db } from './firebase';
 
+/**
+ * Generates and stores a new verification token for the provided email.
+ * If an existing token for the email exists, it is deleted prior to generating a new one.
+ * 
+ * @param {string} email - The email address to generate the verification token for.
+ * @returns {Promise<Object>} The newly generated verification token object including its id, email, token string, and expiry date.
+ */
 export const generateVerificationToken = async (email: string) => {
   // generate random string
   const token = uuidv4();
@@ -50,7 +57,13 @@ export const generateVerificationToken = async (email: string) => {
   return verificationToken;
 };
 
-// generate password reset token
+/**
+ * Generates and stores a new password reset token for the provided email.
+ * If an existing token for the email exists, it is deleted prior to generating a new one.
+ * 
+ * @param {string} email - The email address to generate the password reset token for.
+ * @returns {Promise<Object>} The newly generated password reset token object including its id, email, token string, and expiry date.
+ */
 export const generatePasswordResetToken = async (email: string) => {
   const token = uuidv4();
 

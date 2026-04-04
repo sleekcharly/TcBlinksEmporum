@@ -1,9 +1,13 @@
-// pull in necessary dependencies
+/**
+ * Firebase Client SDK configuration and setup.
+ * This file initializes Firebase for use in the browser/client side.
+ */
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
 
+// Load Firebase configuration from environment variables
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -14,11 +18,16 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-// check if the app is already initialized to avoid conflicts
+/**
+ * Initialize Firebase App.
+ * We first check if the app is already initialized (e.g., during Next.js Hot Module Replacement)
+ * to avoid throwing errors for duplicate initialization.
+ */
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
-const db = getFirestore(app);
-const functions = getFunctions(app);
+// Initialize individual Firebase services using the initialized app instance
+const auth = getAuth(app); // Client-side authentication service
+const db = getFirestore(app); // Client-side Firestore database
+const functions = getFunctions(app); // Client-side callable Cloud Functions
 
 export { db, auth, functions };
