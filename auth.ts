@@ -1,4 +1,10 @@
-// authentication configuration file
+/**
+ * Core Authentication Configuration (NextAuth.js)
+ * 
+ * Defines the primary behavior for NextAuth, linking the database adapter,
+ * managing session strategies, integrating Edge-compatible providers, 
+ * and controlling JWT/Session lifecycle callbacks.
+ */
 
 import NextAuth from 'next-auth';
 import { adminAuth, adminDb } from './lib/firebase-admin';
@@ -23,6 +29,11 @@ export const {
     error: '/auth/error',
   },
   events: {
+    /**
+     * Fired when an OAuth account (Google, Facebook, etc.) is successfully linked to a user.
+     * This event automatically marks their email as verified, assigns the default USER role,
+     * and flags the account as an OAuth sign-up.
+     */
     async linkAccount({ user }) {
       // update user document
       const usersCollection = collection(db, 'users');
@@ -36,6 +47,11 @@ export const {
     },
   },
   callbacks: {
+    /**
+     * Fired during the sign-in process. 
+     * This acts as an interception point where you can optionally block users 
+     * from logging in based on certain rules (e.g., forcing email verification).
+     */
     async signIn({ user, account }) {
       // Allow OAuth without email verification
       if (account?.provider !== 'credentials') {
@@ -45,12 +61,18 @@ export const {
       return true;
     },
 
+    /**
+     * Fired whenever a session is checked (e.g., using `useSession()` built-in hook or `auth()`).
+     * This maps properties stored securely within the JWT token directly 
+     * into the client-accessible Session object.
+     */
     // @ts-ignore
     async session({ token, session }) {
       if (token.sub && session.user) {
         session.user.id = token.sub;
 
-        // append firebase token
+        // Generate a custom Firebase token using the Admin SDK. 
+        // This is crucial for synchronizing NextAuth with the Firebase Client SDK on the frontend.
         const firebaseToken = await adminAuth.createCustomToken(token.sub);
         session.firebaseToken = firebaseToken;
       }
@@ -68,9 +90,15 @@ export const {
       return session;
     },
 
+    /**
+     * Fired whenever a JSON Web Token is created (on sign in) or updated.
+     * We query the database to retrieve the absolute latest user data and 
+     * inject it into the JWT. This guarantees the token isn't holding stale data.
+     */
     async jwt({ token }) {
       if (!token.sub) return token;
 
+      // Query database for up-to-date user info using the Admin SDK
       const userQuerySnapshot = await getUserByIdRef(token.sub);
 
       if (!userQuerySnapshot.exists) return token;
