@@ -1,15 +1,15 @@
 'use client';
 
-import AdminMenu from '@/components/navigation/AdminMenu';
 import Link from 'next/link';
 import React, { useState } from 'react';
-import { RiAdminLine } from 'react-icons/ri';
 import {
   FaCalendar,
-  FaFileInvoice,
+  //   FaFileInvoice,
   FaHome,
   FaTeamspeak,
   FaUserEdit,
+  FaPersonBooth,
+  FaShoppingBasket,
 } from 'react-icons/fa';
 import { MdProductionQuantityLimits } from 'react-icons/md';
 import { PersonStanding } from 'lucide-react';
@@ -24,7 +24,7 @@ import {
 
 type Props = {};
 
-const Navbar = (props: Props) => {
+const AdminNavbar = (props: Props) => {
   const [fullNav, setFullNav] = useState(true);
 
   return (
@@ -33,7 +33,7 @@ const Navbar = (props: Props) => {
         !fullNav && 'text-center items-center w-20'
       } gap-y-8 p-3 bg-gray-200 dark:bg-[#434957]  ${
         fullNav && 'w-48 lg:w-56'
-      } overflow-y-scroll max-h-screen scroll-smooth`}
+      } overflow-y-scroll h-screen scroll-smooth`}
     >
       {/* admin title */}
       <div
@@ -103,14 +103,33 @@ const Navbar = (props: Props) => {
                 />
               </TooltipTrigger>
               <TooltipContent>
-                <p>Products</p>
+                <p>Inventory</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-          {fullNav && <p>Products</p>}
+          {fullNav && <p>Inventory</p>}
         </Link>
 
         <Link
+          href={`${process.env.NEXT_PUBLIC_APP_URL}/my-admin/orders`}
+          className={`flex items-center space-x-4 font-bold ${
+            fullNav && 'ml-5'
+          }`}
+        >
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger>
+                <FaShoppingBasket className={`${!fullNav && 'w-6 h-6'}`} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Orders</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          {fullNav && <p>Orders</p>}
+        </Link>
+
+        {/* <Link
           href={`${process.env.NEXT_PUBLIC_APP_URL}/my-admin/invoices`}
           className={`flex items-center space-x-4 font-bold ${
             fullNav && 'ml-5'
@@ -127,7 +146,7 @@ const Navbar = (props: Props) => {
             </Tooltip>
           </TooltipProvider>
           {fullNav && <p>Invoices</p>}
-        </Link>
+        </Link> */}
 
         <Link
           href={`${process.env.NEXT_PUBLIC_APP_URL}/my-admin/customers`}
@@ -138,7 +157,7 @@ const Navbar = (props: Props) => {
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <PersonStanding className={`${!fullNav && 'w-6 h-6'}`} />
+                <FaPersonBooth className={`${!fullNav && 'w-6 h-6'}`} />
               </TooltipTrigger>
               <TooltipContent>
                 <p>Customers</p>
@@ -187,7 +206,7 @@ const Navbar = (props: Props) => {
           {fullNav && <p>Create new User</p>}
         </Link>
 
-        <Link
+        {/* <Link
           href={`${process.env.NEXT_PUBLIC_APP_URL}/my-admin/calender`}
           className={`flex items-center space-x-4 font-bold ${
             fullNav && 'ml-5'
@@ -204,9 +223,9 @@ const Navbar = (props: Props) => {
             </Tooltip>
           </TooltipProvider>
           {fullNav && <p>Calendar</p>}
-        </Link>
+        </Link> */}
 
-        <p className={`${!fullNav && 'mt-5'}`}>Charts</p>
+        {/* <p className={`${!fullNav && 'mt-5'}`}>Charts</p>
         <Link
           href={`${process.env.NEXT_PUBLIC_APP_URL}/my-admin/bar-chart`}
           className={`flex items-center space-x-4 font-bold ${
@@ -264,10 +283,10 @@ const Navbar = (props: Props) => {
           </TooltipProvider>
 
           {fullNav && <p>Line Chart</p>}
-        </Link>
+        </Link> */}
       </div>
     </div>
   );
 };
 
-export default Navbar;
+export default AdminNavbar;
