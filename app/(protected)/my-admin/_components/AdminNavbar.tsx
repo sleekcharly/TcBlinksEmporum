@@ -12,8 +12,7 @@ import {
   FaShoppingBasket,
 } from 'react-icons/fa';
 import { MdProductionQuantityLimits } from 'react-icons/md';
-import { PersonStanding } from 'lucide-react';
-import { FcBarChart, FcLineChart, FcPieChart } from 'react-icons/fc';
+// import { FcBarChart, FcLineChart, FcPieChart } from 'react-icons/fc';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Tooltip,
