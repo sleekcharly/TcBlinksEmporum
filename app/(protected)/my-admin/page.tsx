@@ -1,5 +1,4 @@
 import StatBox from '@/components/StatBox';
-import React from 'react';
 import { FaCartArrowDown, FaPeopleCarry } from 'react-icons/fa';
 import { TbCurrencyNaira, TbSum } from 'react-icons/tb';
 import { FcSalesPerformance } from 'react-icons/fc';
@@ -7,9 +6,8 @@ import { RiProductHuntFill, RiUserSmileFill } from 'react-icons/ri';
 import RevenueChart from '@/components/RevenueChart';
 import RecentTransaction from '@/components/RecentTransaction';
 import LowStockAlerts from '@/components/LowStockAlerts';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { PlusIcon } from 'lucide-react';
+
+import NewProduct from './inventory/NewProduct';
 
 type Props = {};
 
@@ -21,12 +19,8 @@ const page = (props: Props) => {
           <h2 className="text-xl lg:text-2xl font-bold">DASHBOARD</h2>
           <h5 className="text-[#3da58a]">Welcome to your dashboard</h5>
         </div>
-        <Link href="/my-admin/new-product">
-          <Button className="flex items-center space-x-2">
-            <PlusIcon />
-            <p>New Product</p>
-          </Button>
-        </Link>
+
+        <NewProduct />
       </div>
 
       {/* Stats */}
