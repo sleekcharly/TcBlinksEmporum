@@ -11,9 +11,9 @@ const RevenueChart = (props: Props) => {
         <h3 className="font-bold text-[#4cceac]">₦450,000</h3>
       </div>
 
-      <div className="h-[250px]">
+      {/* <div className="h-[250px]">
         <LineChart isDashboard={true} />
-      </div>
+      </div> */}
     </div>
   );
 };

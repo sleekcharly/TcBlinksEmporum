@@ -1,6 +1,8 @@
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import React, { use } from 'react';
+import React, { Suspense, use } from 'react';
+import ProductDetailSkeleton from '../ProductDetailSkeleton';
+import ProductDetail from '../../ProductDetail';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -19,6 +21,11 @@ const NewProduct = ({ params }: PageProps) => {
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to Inventory
       </Link>
+
+      {/* Product Detail */}
+      <Suspense fallback={<ProductDetailSkeleton />}>
+        <ProductDetail />
+      </Suspense>
     </div>
   );
 };

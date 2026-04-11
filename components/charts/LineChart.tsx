@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { ResponsiveLine } from '@nivo/line';
 import { mockLineData as data } from '../../data/mockData';
 
@@ -9,6 +8,7 @@ type Props = {
 };
 
 const LineChart = ({ isDashboard }: Props) => {
+  console.log(data);
   return (
     <ResponsiveLine
       data={data}
