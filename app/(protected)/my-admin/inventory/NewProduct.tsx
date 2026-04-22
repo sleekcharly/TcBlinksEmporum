@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import React, { useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Loader2, PlusIcon } from 'lucide-react';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 type Props = {};
 
@@ -14,6 +16,22 @@ const NewProduct = (props: Props) => {
   const handleCreateProduct = () => {
     startTransition(async () => {
       const documentId = crypto.randomUUID();
+
+      // Create an empty product document in Firestore.
+      // setDoc with an empty shell (createdAt timestamp) is the Firebase
+      await setDoc(doc(db, 'products', documentId), {
+        name: '',
+        description: '',
+        price: 0,
+        stock: 0,
+        sizes: [],
+        colors: [],
+        category: '',
+        vendorSource: '',
+        featured: false,
+        images: [],
+        createdAt: new Date().toISOString(),
+      });
       router.push(`/my-admin/inventory/new-product/${documentId}`);
     });
   };

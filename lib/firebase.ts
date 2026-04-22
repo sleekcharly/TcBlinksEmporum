@@ -6,6 +6,7 @@ import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
+import { getStorage } from 'firebase/storage';
 
 // Load Firebase configuration from environment variables
 const firebaseConfig = {
@@ -29,5 +30,6 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app); // Client-side authentication service
 const db = getFirestore(app); // Client-side Firestore database
 const functions = getFunctions(app); // Client-side callable Cloud Functions
+const storage = getStorage(app); // Client-side storage service
 
-export { db, auth, functions };
+export { db, auth, functions, storage };

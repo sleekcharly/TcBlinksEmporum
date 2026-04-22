@@ -8,8 +8,18 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+export interface DocumentHandle {
+  collection: string; // e.g. "products"
+  documentId: string;
+}
+
 const NewProduct = ({ params }: PageProps) => {
   const { id } = use(params);
+
+  const handle: DocumentHandle = {
+    collection: 'products',
+    documentId: id,
+  };
 
   return (
     <div className="space-y-4 sm:space-y-6 p-3">
@@ -24,7 +34,7 @@ const NewProduct = ({ params }: PageProps) => {
 
       {/* Product Detail */}
       <Suspense fallback={<ProductDetailSkeleton />}>
-        <ProductDetail />
+        <ProductDetail handle={handle} />
       </Suspense>
     </div>
   );
